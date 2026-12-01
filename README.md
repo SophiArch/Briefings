@@ -22,9 +22,12 @@ Short, focused write-ups on AI/ML, Data Analytics, Data Science, and technology 
 
 ## Development
 - [Docker.html](https://sophiarch.github.io/Briefings/Development/Docker.html)
-- [Python_Dotenv.html](https://sophiarch.github.io/Briefings/Development/Python_Dotenv.html)
-- [Python_Virtual_Environments.html](https://sophiarch.github.io/Briefings/Development/Python_Virtual_Environments.html)
-- [uv.html](https://sophiarch.github.io/Briefings/Development/uv.html)
+- [git_github_basics.html](https://sophiarch.github.io/Briefings/Development/git_github_basics.html)
+
+### Python
+- [Python_Dotenv.html](https://sophiarch.github.io/Briefings/Development/Python/Python_Dotenv.html)
+- [Python_Virtual_Environments.html](https://sophiarch.github.io/Briefings/Development/Python/Python_Virtual_Environments.html)
+- [uv.html](https://sophiarch.github.io/Briefings/Development/Python/uv.html)
 
 ## Networking
 - [REST_APIs_for_Beginners.html](https://sophiarch.github.io/Briefings/Networking/REST_APIs_for_Beginners.html)
