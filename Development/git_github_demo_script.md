@@ -1,67 +1,102 @@
 # Git and GitHub Live Demo — Presenter Script
 
-Companion to `git_github_basics.md` (the "Live Demo — Git in VS Code" slide).
-Runs about **15 minutes** in VS Code's built-in terminal on your own machine, with
-GitHub open in a browser beside it.
+Companion to `git_github_basics.md`. The demo is split into **eight short parts**, each
+run straight after the slide marked **🎬 Live demo**, so students see every command
+working right after it's explained.
+
+- **Demo time:** about 19 minutes in total; the whole session runs about 70 minutes
+- **Where:** VS Code's built-in terminal, with GitHub open in a browser beside it
+- **Repo name:** `python-course`, the same name students use on the slides
 
 **Legend:** 🗣️ = say · ⌨️ = type in the VS Code terminal · 👀 = point out on screen
+
+| Demo | Run after slide | Time |
+|------|-----------------|------|
+| 1. Create and clone | Clone It to Your Computer | 3 min |
+| 2. First commit and push | Send It to GitHub | 4 min |
+| 3. Diff and log | See What Changed | 2 min |
+| 4. Edit on GitHub, then pull | Get Changes from Elsewhere | 3 min |
+| 5. Break a file, then restore it | Undo Edits You Haven't Committed | 1 min |
+| 6. Hide a secret | Keep Files Out with `.gitignore` | 2 min |
+| 7. Colab to GitHub and back | Colab and GitHub | 3 min |
+| 8. The Source Control panel | Same Thing, with Buttons | 1 min |
 
 ---
 
 ## Before class (10 min, once)
 
-- [ ] Check Git works and the pull setting is in place (run in any terminal):
+- [ ] Git is installed and set up (run in any terminal):
   ```bash
   git --version
   git config --global pull.rebase true
   ```
-- [ ] Check your GitHub sign-in is saved, so no password prompt appears on the projector:
-  in any repo you own, `git push` should finish without asking for credentials
-- [ ] On GitHub, create a **public** repo named `git-demo`
-  - tick **Add a README file**; leave .gitignore as **None** (you'll add one live)
-  - **don't clone it yet**: cloning is part of the demo
-- [ ] Sign in to [colab.research.google.com](https://colab.research.google.com) in the
-  same browser, and allow pop-ups for colab.research.google.com
-- [ ] Arrange the screen with **two windows** side by side:
-  - **Left**: VS Code with an empty window (**File → New Window**)
-  - **Right**: browser on `github.com/<you>/git-demo`
-- [ ] Make text readable from the back row:
-  - VS Code: zoom in with `Ctrl/Cmd +` and raise **Terminal › Integrated: Font Size** to about 18
-- [ ] Close Slack/email, turn on Do Not Disturb, and close terminals that show other projects
+- [ ] Your GitHub sign-in is saved, so no login prompt appears on the projector:
+  in any repo you own, `git push` should finish without asking
+- [ ] Your GitHub account has **no** repo called `python-course`
+  - if it does, rename it (**Settings → Repository name**) or use a spare demo account
+- [ ] No leftover folder from last time: `ls ~` shows no `python-course`
+- [ ] Signed in to [github.com](https://github.com) and
+  [colab.research.google.com](https://colab.research.google.com) in the same browser;
+  pop-ups allowed for Colab
+- [ ] Screen set up with **two windows** side by side:
+  - **Left**: VS Code, empty window (**File → New Window**), terminal open
+  - **Right**: browser on your GitHub profile page
+- [ ] Text readable from the back row:
+  - VS Code: zoom in with `Ctrl/Cmd +`; set **Terminal › Integrated: Font Size** to about 18
+  - browser: zoom to 150%
+- [ ] Slack and email closed, Do Not Disturb on, no terminals showing other projects
 
-> ⚠️ Avoid running `git config --list` on screen: it shows your email address
+> ⚠️ Don't run `git config --list` on screen: it shows your email address
 
 ---
 
-## 1. Clone the repo (2 min)
+## Demo 1 — Create and clone (3 min)
 
-1. VS Code → **Terminal → New Terminal** (`` Ctrl + ` ``)
+*After the slide "Clone It to Your Computer"*
+
+**Create the repo on GitHub** (browser)
+
+1. **+** (top right) → **New repository**
+2. Name: `python-course` · **Private** · turn on **Add README** · **.gitignore**: **Python**
+3. **Create repository**
+
+👀 Two files already: `README.md` and `.gitignore`. GitHub made the first commit for us.
+
+**Clone it** (VS Code)
+
+1. On GitHub: green **Code** button → **HTTPS** → copy icon
 
 ⌨️
 ```bash
-cd ~/Desktop
-git clone https://github.com/<you>/git-demo.git
-cd git-demo
-git status
-git log --oneline
+cd ~
+git clone <paste the link>
+cd python-course
+ls
 ```
+👀 Same two files as on GitHub. (`.gitignore` starts with a dot, so `ls` hides it;
+it shows in VS Code.)
 
-👀
-- Copy the clone URL live from the green **Code** button on GitHub, as on the Clone slide
-- `git status` → "nothing to commit, working tree clean"
-- `git log` → one commit, "Initial commit", which GitHub made when it created the README
+2. **File → Open Folder… → python-course**
+   - if VS Code asks "Do you trust the authors?", click **Yes**
+3. Open a new terminal (**Terminal → New Terminal**)
 
-2. Open the folder in VS Code: **File → Open Folder… → Desktop/git-demo**, then open a
-   new terminal again (it starts inside `git-demo`)
-   - Shortcut, if the `code` command is set up: `code -r .`
+⌨️
+```bash
+pwd
+git status
+```
+👀 `pwd` ends in `python-course`; `git status` says "nothing to commit, working tree clean"
 
-🗣️ "Clone happens once. From now on this folder is linked to GitHub."
+🗣️ "Clone happens once. From now on, this folder is connected to GitHub. And because
+I opened the folder in VS Code, every new terminal starts in the right place."
 
 ---
 
-## 2. First commit and push (3 min)
+## Demo 2 — First commit and push (4 min)
 
-1. In the Explorer, create **`analysis.py`** with:
+*After the slide "Send It to GitHub"*
+
+1. In the Explorer, create **`hello.py`**:
    ```python
    print("Hello, Git!")
    ```
@@ -71,42 +106,49 @@ git log --oneline
 ```bash
 git status
 ```
-👀 `analysis.py` is **red, untracked**: Git sees it but isn't tracking it yet.
-VS Code also marks it with a green **U** in the Explorer.
+👀 `hello.py` is **red**, under "Untracked files": Git sees it but won't save it yet.
+VS Code also shows a green **U** next to it in the Explorer.
 
 ⌨️
 ```bash
-git add analysis.py
+git add hello.py
 git status
 ```
-👀 Now it's **green**: in the staging area, ready for the next commit
+👀 Now it's **green**: it's in the basket, ready for the next snapshot
 
 ⌨️
 ```bash
 git commit -m "Add hello script"
 git log --oneline
 ```
-👀 Two commits now
+👀 Two commits: GitHub's first one and ours
 
-2. Switch to the browser and refresh.
+2. Switch to the browser.
 
-❓ Ask **before** refreshing: "I've committed. Will `analysis.py` be on GitHub yet?"
+❓ Ask **before** refreshing: "I've committed. Is `hello.py` on GitHub yet?"
 
-👀 It's **not there**: a commit is saved only on this computer
+3. Refresh. 👀 It's **not there**. A commit is saved only on this computer.
 
 ⌨️
 ```bash
 git push
 ```
-3. Refresh the browser. 👀 `analysis.py` appears.
+4. Refresh again. 👀 `hello.py` is there.
 
-🗣️ Point at the diagram slide: "add → commit stayed on my laptop; push sent it online."
+🗣️ "Back to the diagram: add and commit stayed on my laptop. Only push went up to the
+cloud."
+
+🗣️ "At home, a sign-in window opens the first time Git talks to GitHub: when you clone
+a private repo, or on your first push. Sign in, click Authorize, and it won't ask
+again. Mine's already signed in."
 
 ---
 
-## 3. See exactly what changed: `git diff` (2 min)
+## Demo 3 — Diff and log (2 min)
 
-1. Add a second line to `analysis.py` and save:
+*After the slide "See What Changed"*
+
+1. Add a second line to `hello.py` and save:
    ```python
    print("Git tracks every change")
    ```
@@ -115,87 +157,93 @@ git push
 ```bash
 git diff
 ```
-👀 The new line is marked with `+` (green). If the output fills the screen, press `q`.
+👀 The new line has a green `+`. If the screen shows `:` at the bottom, press `q`.
 
 ⌨️
 ```bash
 git add .
 git commit -m "Add second message"
 git push
+git log --oneline
 ```
+👀 Three commits, newest at the top
 
-2. Browser → refresh → click the **commits** link (clock icon, "3 Commits") → click
-   "Add second message"
+2. Browser → refresh → click the **commits** link (clock icon) → click "Add second message"
 
-👀 GitHub shows the same diff in the browser. This history is kept forever.
+👀 GitHub shows the same green `+` line. 🗣️ "This history is kept forever. You can
+always see what changed, and when."
 
 ---
 
-## 4. Undo a mistake: `git restore` (1 min)
+## Demo 4 — Edit on GitHub, then pull (3 min)
 
-1. In `analysis.py`, select all, delete everything, and save. 🗣️ "Oops."
+*After the slide "Get Changes from Elsewhere"*
 
-⌨️
-```bash
-git status
-git restore analysis.py
-```
-👀 The file contents come back (the VS Code editor reloads it)
+🗣️ "Imagine I worked on another computer. I'll fake that by editing on GitHub directly."
 
-🗣️ "This only works for changes since your last commit, which is a good reason to commit
-often. And it can't be undone, so be sure before you run it."
-
----
-
-## 5. Changes made elsewhere: `git pull` (3 min)
-
-🗣️ "Imagine I edited my project on another computer. I'll fake that by editing directly
-on GitHub."
-
-1. Browser → click `README.md` → pencil icon ✏️ → add a line
-   `Edited on the GitHub website` → **Commit changes…** → **Commit changes**
+1. Browser → click `README.md` → pencil icon ✏️ → add a line `Edited on GitHub` →
+   **Commit changes…** → **Commit changes**
 
 ⌨️
 ```bash
 cat README.md
 ```
-👀 The new line **isn't** here; this copy is out of date
+👀 The new line **isn't** here. This copy doesn't know about it yet.
 
 ⌨️
 ```bash
 git pull
 cat README.md
 ```
-👀 Now it is. That's why we pull at the **start** of every session.
+👀 Now it is. 🗣️ "Git never downloads anything by itself. Pull at the start of every
+session."
 
-**Optional: show the "rejected" error (+2 min)**
-1. Browser: edit `README.md` on the website again and commit
-2. VS Code: change `analysis.py`, save, then:
+**Optional: the "rejected" error (+2 min)**
+
+1. Browser: edit `README.md` on GitHub again and commit
+2. VS Code: change `hello.py`, save, then:
    ```bash
-   git commit -am "Local change"
+   git add .
+   git commit -m "Local change"
    git push
    ```
-   👀 `! [rejected] ... (fetch first)`. Point to that row in the Common Errors slide.
+   👀 `! [rejected] ... (fetch first)`. 🗣️ "GitHub has something I don't. Exactly the tip
+   at the bottom of the slide."
 3. Fix it:
    ```bash
    git pull
    git push
    ```
+   👀 No editor popped up and no extra commit appeared: that's the `pull.rebase true`
+   line from setup
 
 ---
 
-## 6. Keep secrets out: `.gitignore` (2 min)
+## Demo 5 — Break a file, then restore it (1 min)
+
+*After the slide "Undo Edits You Haven't Committed"*
+
+1. In `hello.py`: select all, delete, save. 🗣️ "Oops."
 
 ⌨️
 ```bash
-echo "API_KEY=secret123" > .env
 git status
+git restore hello.py
 ```
-👀 Git wants to track `.env`, so a password could end up on GitHub
+👀 `hello.py` is back; the VS Code editor reloads it
 
-1. In the Explorer, create a file named **`.gitignore`** containing:
+🗣️ "It went back to my last commit. Anything I'd typed since then would be gone too,
+and there's no undo for this, so be sure first."
+
+---
+
+## Demo 6 — Hide a secret (2 min)
+
+*After the slide "Keep Files Out with `.gitignore`"*
+
+1. In the Explorer, create a file named **`.env`** containing:
    ```
-   .env
+   API_KEY=secret123
    ```
    Save it.
 
@@ -203,52 +251,90 @@ git status
 ```bash
 git status
 ```
-👀 `.env` has **disappeared** from the list; only `.gitignore` shows.
-In the Explorer, `.env` is now greyed out: VS Code's sign that Git ignores it.
+👀 `.env` is **not listed**. In the Explorer it's greyed out.
+
+2. Open `.gitignore`, press `Ctrl/Cmd + F`, search `.env`
+
+👀 It's already there. 🗣️ "The Python template we ticked when creating the repo did this
+for us."
+
+3. Now a data file. In the Explorer, create folder **`data/raw`**, and inside it a file
+   **`sales.csv`** with any text. Save.
+
+⌨️
+```bash
+git status
+```
+👀 `data/` shows as untracked. 🗣️ "Say this file is 2 GB. I don't want it on GitHub."
+
+4. At the bottom of `.gitignore`, add the line `data/raw/` and save.
+
+⌨️
+```bash
+git status
+```
+👀 `data/` is gone; only `.gitignore` shows as changed
 
 ⌨️
 ```bash
 git add .gitignore
-git commit -m "Ignore .env"
+git commit -m "Ignore raw data folder"
 git push
 ```
-Refresh the browser. 👀 `.gitignore` is on GitHub, `.env` is not.
+5. Refresh the browser. 👀 `.gitignore` is updated; `.env` and `data/` are not on GitHub.
 
 ---
 
-## 7. Colab ↔ GitHub (3 min)
+## Demo 7 — Colab to GitHub and back (3 min)
+
+*After the slide "Colab and GitHub"*
 
 1. New browser tab → [colab.research.google.com](https://colab.research.google.com) →
-   **New notebook** → in a cell, run `print("Hello from Colab")`
-2. **File → Save a copy in GitHub** → authorize if prompted
-   - Repository: `<you>/git-demo`, Branch: `main`
+   **New notebook** → run `print("Hello from Colab")`
+2. **File → Save a copy in GitHub** → authorize if asked
+   - Repository: `<you>/python-course` · Branch: `main`
+   - tick **Include private repos** if the repo doesn't appear
    - File path: `hello_colab.ipynb`
    - Commit message: `Add notebook from Colab` → **OK**
-3. Refresh the GitHub tab. 👀 `hello_colab.ipynb` is there. Colab committed it directly.
-4. Click `hello_colab.ipynb` on GitHub, then in the address bar change
-   `github.com` → `githubtocolab.com` and press Enter
-   👀 It opens straight back in Colab
+3. GitHub tab → refresh. 👀 `hello_colab.ipynb` is there: Colab made the commit
+4. Click `hello_colab.ipynb` → click the **Open in Colab** badge at the top of the
+   notebook (Colab adds it when saving)
+   - for a public repo, changing `github.com` to `githubtocolab.com` in the address bar
+     does the same
+
+👀 It opens straight back in Colab
+
 5. Back in VS Code:
    ```bash
    git pull
    ```
-   👀 The notebook appears in the Explorer: the same push/pull loop
+   👀 The notebook appears in the Explorer. 🗣️ "Same loop: Colab pushed, I pulled."
 
 ---
 
-## Wrap-up (1 min)
+## Demo 8 — The Source Control panel (1 min)
 
-1. Click the **Source Control** icon in VS Code's left sidebar
+*After the slide "Same Thing, with Buttons"*
 
-🗣️ "Everything I typed has a button here too. Learn the commands first, so the buttons
-make sense."
+1. Change `hello.py` and save
+2. Click the **Source Control** icon in the left sidebar
+   - 👀 `hello.py` is listed with an **M** for "modified"
+   - click it: a side-by-side view of what changed, like `git diff`
+3. Hover over `hello.py` → **+** (that's `git add`)
+4. Type `Try the buttons` in the message box → **Commit**
+5. **Sync Changes** (that's pull, then push)
+   - if VS Code asks to confirm, click **OK**
 
-🗣️ Recap the loop on the Summary slide: **pull → edit → status → add → commit → push**
+🗣️ "Every button is one of the commands you've just learned. Use whichever you like.
+When a button shows an error, you'll now know what it means."
 
-🗣️ "Your first `git push` at home will ask you to sign in. That's the Signing In slide."
+🗣️ Recap on the Summary slide: **pull → edit → status → add → commit → push**
+
+---
 
 ## After class
 
-- [ ] Delete the local folder: `rm -rf ~/Desktop/git-demo`
-- [ ] Delete the `git-demo` repo on GitHub (**Settings → Danger Zone → Delete this
-  repository**), so the next run starts fresh with a clone
+- [ ] Delete the local folder: `rm -rf ~/python-course`
+- [ ] Delete the repo on GitHub (**Settings → Danger Zone → Delete this repository**),
+  so the next run starts fresh
+- [ ] If you renamed your own `python-course` repo, rename it back
