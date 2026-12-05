@@ -27,6 +27,7 @@ Short, focused write-ups on AI/ML, Data Analytics, Data Science, and technology 
 ### Python
 - [Python_Dotenv.html](https://sophiarch.github.io/Briefings/Development/Python/Python_Dotenv.html)
 - [Python_Virtual_Environments.html](https://sophiarch.github.io/Briefings/Development/Python/Python_Virtual_Environments.html)
+- [VS_Code_for_Python.html](https://sophiarch.github.io/Briefings/Development/Python/VS_Code_for_Python.html)
 - [uv.html](https://sophiarch.github.io/Briefings/Development/Python/uv.html)
 
 ## Networking

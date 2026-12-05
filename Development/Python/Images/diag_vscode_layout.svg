@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <rect width="1200" height="620" fill="#282a36"/>
+  <rect x="10" y="10" width="1180" height="600" rx="12" fill="none" stroke="#6272a4" stroke-width="2"/>
+  <circle cx="36" cy="34" r="7" fill="#ff5555"/>
+  <circle cx="60" cy="34" r="7" fill="#f1fa8c"/>
+  <circle cx="84" cy="34" r="7" fill="#50fa7b"/>
+  <text x="600.0" y="41" fill="#f8f8f2" font-size="20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle" opacity="0.7">Command Palette: Ctrl/Cmd + Shift + P</text>
+  <rect x="20" y="60" width="70" height="500" rx="8" fill="#44475a" stroke="#ffb86c" stroke-width="3"/>
+  <text x="55" y="100" fill="#f8f8f2" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Files</text>
+  <text x="55" y="162" fill="#f8f8f2" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Find</text>
+  <text x="55" y="224" fill="#f8f8f2" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Git</text>
+  <text x="55" y="286" fill="#f8f8f2" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Debug</text>
+  <text x="55" y="348" fill="#f8f8f2" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Ext</text>
+  <text x="55" y="464" fill="#ffb86c" font-size="26" font-weight="bold" font-family="Helvetica, Arial, sans-serif" text-anchor="middle" transform="rotate(-90 55 455)">Activity Bar</text>
+  <rect x="100" y="60" width="270" height="500" rx="8" fill="#44475a" stroke="#8be9fd" stroke-width="3"/>
+  <text x="235.0" y="304.0" fill="#8be9fd" font-size="28" font-weight="bold" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Side Bar</text>
+  <text x="235.0" y="336.0" fill="#f8f8f2" font-size="20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">your files and folders</text>
+  <rect x="380" y="60" width="800" height="300" rx="8" fill="#44475a" stroke="#50fa7b" stroke-width="3"/>
+  <text x="780.0" y="204.0" fill="#50fa7b" font-size="28" font-weight="bold" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Editor</text>
+  <text x="780.0" y="236.0" fill="#f8f8f2" font-size="20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">write code here, one tab per file</text>
+  <rect x="380" y="370" width="800" height="190" rx="8" fill="#44475a" stroke="#ff79c6" stroke-width="3"/>
+  <text x="780.0" y="459.0" fill="#ff79c6" font-size="28" font-weight="bold" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Panel</text>
+  <text x="780.0" y="491.0" fill="#f8f8f2" font-size="20" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">Terminal · Problems · Debug Console</text>
+  <rect x="20" y="570" width="1160" height="34" rx="6" fill="#44475a" stroke="#bd93f9" stroke-width="3"/>
+  <text x="40" y="594" fill="#bd93f9" font-size="20" font-weight="bold" font-family="Helvetica, Arial, sans-serif">Status Bar</text>
+  <text x="1160" y="594" fill="#f8f8f2" font-size="20" font-family="Helvetica, Arial, sans-serif" text-anchor="end">Python 3.14 (.venv) · errors · line/column</text>
+</svg>
