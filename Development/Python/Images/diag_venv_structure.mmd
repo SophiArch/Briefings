@@ -1,9 +1,9 @@
 graph LR
-    A["System Python<br/>(one shared install)"] -->|python -m venv .venv| B["Project's .venv/ folder"]
-    B --> C["bin/ (or Scripts/)<br/>own python + pip"]
-    B --> D["lib/site-packages/<br/>project-only packages"]
-    B --> E["pyvenv.cfg<br/>points back to system Python"]
-    C -->|activate| F["Isolated shell session<br/>python/pip resolve inside .venv"]
+    A["System Python<br/>(installed once)"] -->|python3 -m venv .venv| B["Project's .venv/ folder"]
+    B --> C["bin/ &nbsp;(Windows: Scripts/)<br/>python + pip for this project"]
+    B --> D["lib/python3.x/site-packages/<br/>(Windows: Lib/site-packages/)<br/>this project's packages"]
+    B --> E["pyvenv.cfg<br/>records which Python<br/>it was built from"]
+    C -->|activate| F["Your terminal now uses<br/>.venv's python + pip"]
 
     classDef system fill:#44475a,stroke:#f8f8f2,stroke-width:2px,color:#f8f8f2;
     classDef venv fill:#282a36,stroke:#8be9fd,stroke-width:2px,color:#f8f8f2;

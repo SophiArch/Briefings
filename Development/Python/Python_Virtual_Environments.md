@@ -21,7 +21,7 @@ style: |
     table {
         width: 100%;
     }
-    theader {
+    thead {
         font-size: 0.7em;
         text-align: center;
     }
@@ -65,26 +65,27 @@ style: |
 <!--
 ⏱️ Slide Timing: 1 min
 
-- Welcome and frame the session: every Python project needs its own sandbox for packages
-- Promise: by the end, everyone will have created, used, and torn down a venv themselves
-- Bridge: start with the pain venvs actually solve, before showing the commands
+- Every Python project needs its own private space for libraries
+  - that space is called a virtual environment, or "venv"
+- By the end you'll have created, used and deleted one yourself
+- We start with the problem it solves, then the commands
 -->
 
 ---
 
-# The Problem: One Python, Many Projects
-- Your machine has **one** system Python install by default
-- Every project you `pip install` into shares that same package library
-- Two projects rarely want the *same* version of the *same* package
-- Symptom: code that worked last week now throws `ImportError` or version errors
+# Problem: One Python, Many Projects
+
+- Your computer starts with **one** Python and one shared set of libraries
+- Every `pip install` adds to that same shared set
+- Two projects often need **different versions** of the same library
+- Symptom: code that worked last week now fails with `ImportError` or odd errors
 
 <!--
 ⏱️ Slide Timing: 3 min
 
-- Ask: has anyone had a project randomly break after installing something for a different project?
-  - This is almost always a shared-environment collision
-- Frame it as inevitable, not a mistake — the default Python setup has no isolation
-- Set up the next slide: show exactly how the collision happens
+- This isn't a mistake on your part: plain Python has no separation between projects by default
+- Think of one shared kitchen fridge: someone swaps your milk for oat milk and your recipe fails
+- The failure shows up later, in a project you didn't touch, which is why it's so confusing
 ❓ Ask: "Has your code ever broken after installing something for a totally different project?"
 -->
 
@@ -92,67 +93,73 @@ style: |
 
 # Without vs. With Virtual Environments
 
-![center width:950](Images/venv_dependency_conflict.png)
+![center width:950](Images/diag_venv_dependency_conflict.png)
 
 <!--
-⏱️ Slide Timing: 5 min
+⏱️ Slide Timing: 4 min
 
-- Left panel: Project A and Project B both install into the same global site-packages
-  - Whichever `pip install` ran most recently wins — the other project silently starts failing
-  - Emphasize "silently" — no error at install time, just broken imports or wrong behavior later
-- Right panel: each project gets its own `venv` folder with its own copy of packages
-  - No shared state between projects, so conflicting version requirements are a non-issue
-- This diagram is the one-slide summary of "why venvs exist" — refer back to it if questions come up later
+- Left: both projects install into the same shared folder
+  - only one version of `requests` can live there, so the last install wins
+  - pip may print a warning, but most people scroll past it
+- Right: each project has its own folder of libraries
+  - two versions can exist on the same computer, one per project
+- Come back to this picture whenever "why bother?" comes up
 -->
 
 ---
 
-# What a Virtual Environment Actually Is
-- A **self-contained folder** holding its own Python interpreter and package library
-- Not a separate Python install — it's a lightweight pointer back to your system Python
-- Activating it changes *only* what `python` and `pip` resolve to in your current shell
-- Deleting the folder removes the environment entirely — nothing else on your machine is affected
+# What a Virtual Environment Is
 
-<!--
-⏱️ Slide Timing: 3 min
-
-- Correct a common misconception: a venv does not copy the entire Python interpreter
-  - `pyvenv.cfg` inside it just records the path to the real system Python it was built from
-- This is why venvs are cheap to create and safe to throw away
-- Bridge: show the folder structure and activation flow visually
--->
-
----
-
-# Anatomy of a `venv`
-
-![center width:1100](Images/venv_structure.png)
+- A **folder inside your project**, usually named `.venv`
+- Holds that project's own `python`, `pip` and installed libraries
+- Reuses your installed Python, so it's quick to create and small
+- **Activating** it makes `python` and `pip` in your terminal point to that folder
+- Delete the folder and the environment is gone; nothing else changes
 
 <!--
 ⏱️ Slide Timing: 3 min
 
-- Walk left to right: `python -m venv .venv` creates the folder from the system Python
-- `bin/` (or `Scripts/` on Windows) holds venv-local `python` and `pip` executables
-- `lib/site-packages/` is where `pip install` actually puts packages — isolated per project
-- `activate` just prepends `bin/` to your shell's PATH, so `python`/`pip` resolve inside the venv first
+- Analogy: a lunchbox per project instead of one shared fridge
+- It doesn't download or install a new Python
+  - it points back to the Python already on your computer
+- Libraries are copied into it, which is why it can grow to hundreds of MB
+- Because it's only a folder, it's safe to throw away and rebuild
 -->
 
 ---
 
-# Tooling Landscape
-- **`venv`** — built into Python 3.3+, zero extra install, what we'll demo today
-- **`uv`** — much faster, manages Python versions too; used across our own course repos
-  - Look for `pyproject.toml` + `uv.lock` in a project — that's the `uv` signature
-- **`conda`** — popular in data science, manages non-Python dependencies too (e.g. C libraries)
-- **`poetry`** — adds dependency resolution and packaging on top of venvs
-- Today: stick with `venv` — every tool above builds on the same isolation concept
+# Inside a `.venv` Folder
+
+![center width:1100](Images/diag_venv_structure.png)
+
+<!--
+⏱️ Slide Timing: 3 min
+
+- Read left to right: one command builds the `.venv` folder from your installed Python
+- `bin/` (Windows: `Scripts\`) holds the project's own `python` and `pip`
+- `site-packages` is where `pip install` puts libraries while the venv is active
+- `pyvenv.cfg` is a small text file noting which Python it came from
+  - if you uninstall or upgrade that Python, the venv may stop working: just rebuild it
+- Activating only changes the current terminal window; a new window starts outside the venv
+-->
+
+---
+
+# Tools That Do This
+
+- **`venv`**: built into Python, nothing extra to install; today's demo
+- **`uv`**: much faster, also installs Python versions; see the **uv** briefing
+  - a project with `pyproject.toml` and `uv.lock` uses `uv`
+- **`conda`**: common in data science; handles non-Python libraries too
+- **`poetry`**: adds dependency management and packaging on top
+- All of them give each project its own separate set of libraries
 
 <!--
 ⏱️ Slide Timing: 2 min
 
-- Keep this brief — the goal is recognition, not mastery of every tool
-- If students see `uv.lock` in a repo later, they should recognize it as "this project uses uv, not raw venv"
-- Reassure: the underlying concept (isolated site-packages per project) is identical across all of these
+- Aim here is recognition, not learning four tools
+- Clue to spot: `environment.yml` means conda; `poetry.lock` means poetry
+- Learn `venv` first: once the idea clicks, the others are just faster or fancier versions
 -->
 
 ---
@@ -160,36 +167,38 @@ style: |
 # Demo: Create and Activate
 
 ```bash
-# 1. Create a venv in your project folder
-python -m venv .venv
+# 1. In your project folder, create the venv
+python3 -m venv .venv            # macOS / Linux
+py -m venv .venv                 # Windows
 
 # 2. Activate it
 source .venv/bin/activate        # macOS / Linux
-.venv\Scripts\activate           # Windows (PowerShell/cmd)
+.venv\Scripts\activate           # Windows (PowerShell or Command Prompt)
 
-# 3. Confirm it's active — prompt shows (.venv), and:
-which python                     # macOS / Linux
-where python                     # Windows
+# 3. Check: prompt now starts with (.venv), and this prints a path inside .venv
+python -c "import sys; print(sys.prefix)"
 ```
 
 <!--
 ⏱️ Slide Timing: 4 min
 
-- Live-type this in the terminal rather than just showing the slide
-- Point out the prompt prefix `(.venv)` appearing after activation — that's the visual cue it worked
-- `which python` / `where python` should now point *inside* the project folder, not `/usr/bin/python`
-- Have students run this on their own machine in parallel, both OSes represented in the room
+- Type it live; have students follow on their own machines
+- macOS: `python` may not exist outside a venv, so use `python3` to create it
+  - once activated, plain `python` works on every OS
+- The `(.venv)` prefix in the prompt is the quick visual check
+- `sys.prefix` is the sure check: it should end in `.venv`
+- Windows PowerShell may refuse to run the script: see Common Pitfalls
 -->
 
 ---
 
-# Demo: Install, Freeze, Deactivate
+# Demo: Install, Save, Deactivate
 
 ```bash
-# 4. Install a package — lands inside .venv, not globally
+# 4. Install a library: it goes into .venv only
 pip install requests
 
-# 5. Snapshot exact versions for reproducibility
+# 5. Save the exact versions to a file
 pip freeze > requirements.txt
 
 # 6. Leave the venv
@@ -199,67 +208,74 @@ deactivate
 <!--
 ⏱️ Slide Timing: 4 min
 
-- Show `pip freeze` output — this file is what makes the environment reproducible for teammates/graders
-- After `deactivate`, re-run `which python` to show it now points back to system Python
-- Good moment to try `import requests` in a fresh, non-activated shell — it fails, proving isolation
+- Open `requirements.txt`: it lists `requests` plus the libraries it depends on, each with a version
+  - that file is the recipe; the `.venv` folder is the cooked meal
+- After `deactivate`, the `(.venv)` prefix disappears
+- Proof of separation: run `python3 -c "import requests"` now
+  - it fails if `requests` was never installed outside the venv
 -->
 
 ---
 
-# Demo: Reproduce an Environment
+# Demo: Rebuild an Environment
 
 ```bash
-# On a new machine, or a fresh clone of the project:
-python -m venv .venv
-source .venv/bin/activate
+# On another computer, or a fresh copy of the project:
+python3 -m venv .venv                # Windows: py -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-- Anyone can recreate the *exact* same environment from `requirements.txt`
-- This is what makes a project's setup reproducible for grading, collaboration, or deployment
+- Anyone can rebuild the **same** set of libraries from `requirements.txt`
+- Share the file, not the folder: that's what makes a project easy to run elsewhere
 
 <!--
 ⏱️ Slide Timing: 3 min
 
-- Tie back to the opening problem slide: this is the fix — a portable, exact recipe instead of "it works on my machine"
-- Mention this is also exactly what CI systems and graders do when they run student submissions
+- This answers the opening problem: a written recipe instead of "it works on my machine"
+- Teammates, graders and automated test servers all do exactly these three steps
+- Python itself isn't in the file: note which Python version you used in your README
 -->
 
 ---
 
 # Common Pitfalls
-- **Forgetting to activate** before `pip install` — package lands in the global environment instead
-- **Committing `.venv/` to git** — add it to `.gitignore`; commit `requirements.txt` instead
-- **One venv per project** — don't reuse a single venv across unrelated projects
-- **A broken venv is disposable** — just `deactivate`, delete the folder, and recreate it
+
+- **Installing before activating**: library lands in the shared Python instead
+- **Committing `.venv/` to Git**: add it to `.gitignore`; commit `requirements.txt`
+- **PowerShell blocks `activate`**: run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once
+- **Editor uses the wrong Python**: VS Code → **Python: Select Interpreter** → `.venv`
+- **Venv broken?** Delete the folder and rebuild it from `requirements.txt`
 
 <!--
 ⏱️ Slide Timing: 3 min
 
-- The activation pitfall is the single most common mistake in this room — worth emphasizing twice
-- `.venv/` can be hundreds of MB; committing it bloats the repo for no benefit since it's fully reproducible from `requirements.txt`
-- Reinforce: nothing irreplaceable ever lives inside a venv folder — deleting it is always safe
+- Forgetting to activate is the most common mistake: check for `(.venv)` before every `pip install`
+- `.venv/` can be hundreds of MB and only works on the computer that made it, so it never belongs in Git
+- PowerShell error mentions "running scripts is disabled": the command fixes it for your user only
+- Ubuntu/Debian: if `venv` is missing, install it with `sudo apt install python3-venv`
+- Nothing you wrote lives in `.venv`, so deleting it is always safe
 -->
 
 ---
 
 # Cheat Sheet
 
-| Action | Command |
-|---|---|
-| Create | `python -m venv .venv` |
-| Activate (macOS/Linux) | `source .venv/bin/activate` |
-| Activate (Windows) | `.venv\Scripts\activate` |
-| Install a package | `pip install <package>` |
-| Save exact versions | `pip freeze > requirements.txt` |
-| Reinstall from file | `pip install -r requirements.txt` |
-| Deactivate | `deactivate` |
-| Delete | remove the `.venv/` folder |
+| Action | macOS / Linux | Windows |
+|---|---|---|
+| Create | `python3 -m venv .venv` | `py -m venv .venv` |
+| Activate | `source .venv/bin/activate` | `.venv\Scripts\activate` |
+| Install a library | `pip install <name>` | same |
+| Save exact versions | `pip freeze > requirements.txt` | same |
+| Rebuild from file | `pip install -r requirements.txt` | same |
+| Deactivate | `deactivate` | same |
+| Delete | delete the `.venv` folder | same |
 
 <!--
 ⏱️ Slide Timing: 2 min
 
-- Suggest students screenshot this slide — it's the reference they'll reach for in every future project
+- Worth a screenshot: you'll use these in every project
+- Only the first two rows differ by operating system; everything after activation is identical
 -->
 
 ---
@@ -268,28 +284,31 @@ pip install -r requirements.txt
 
 | Topic | Source |
 |-------|--------|
-| **`venv`docs** | Python Software Foundation. (2026). [`venv` — Creation of virtual environments](https://docs.python.org/3/library/venv.html). Python 3 Documentation. |
-| **PEP 405** | Eby, C. (2012). [PEP 405 – Python Virtual Environments](https://peps.python.org/pep-0405/). Python Enhancement Proposals. |
-| **`pip`guide** | Python Packaging Authority. (2026). [Installing packages using pip and virtual environments](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/). Python Packaging User Guide. |
-| **`uv` docs** | Astral. (2026). [uv — An extremely fast Python package manager](https://docs.astral.sh/uv/). Astral Docs. |
+| **`venv` docs** | Python Software Foundation. (2026). [`venv` — Creation of virtual environments](https://docs.python.org/3/library/venv.html). Python 3 Documentation. |
+| **PEP 405** | Meyer, C. (2011). [PEP 405 – Python Virtual Environments](https://peps.python.org/pep-0405/). Python Enhancement Proposals. |
+| **pip and venv guide** | Python Packaging Authority. (2026). [Install packages in a virtual environment using pip and venv](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/). Python Packaging User Guide. |
+| **VS Code environments** | Microsoft. (2026). [Python environments in VS Code](https://code.visualstudio.com/docs/python/environments). Visual Studio Code Docs. |
+| **`uv` docs** | Astral. (2026). [uv — An extremely fast Python package and project manager](https://docs.astral.sh/uv/). Astral Docs. |
 
 <!--
 ⏱️ Slide Timing: 1 min
 
-- Highest priority to bookmark: the official `venv` docs — it's the canonical reference for every flag and edge case
+- Bookmark first: the Python Packaging guide; it walks through these steps for every operating system
+- The `venv` docs are the place to look up activation commands for other shells
 -->
 
 ---
 
 # <br><br>Recap & Practice
 
-- A venv is a disposable, isolated copy of your project's packages
+- A venv is a disposable folder holding one project's libraries
 - Create → activate → install → freeze → deactivate
-- **Before you write a single line of code on your next assignment: create a venv first**
+- **Starting your next project? Create its venv first**
 
 <!--
 ⏱️ Slide Timing: 2 min
 
-- Close the loop back to the opening problem: isolation is what prevents the "works on my machine" failure mode
-- Practice prompt: have students create a venv for their next assignment right now, before leaving class
+- Back to the shared fridge: each project now has its own lunchbox
+- Practice now: make a folder, create a venv, install `requests`, freeze, deactivate
+- Then delete `.venv` and rebuild it from `requirements.txt`: proof the recipe works
 -->
